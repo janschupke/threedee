@@ -63,6 +63,25 @@
             <classifier>natives-macos</classifier>
             <scope>runtime</scope>
         </dependency>
+        <!-- macOS Apple Silicon (aarch64) -->
+        <dependency>
+            <groupId>org.lwjgl</groupId>
+            <artifactId>lwjgl</artifactId>
+            <classifier>natives-macos-arm64</classifier>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.lwjgl</groupId>
+            <artifactId>lwjgl-glfw</artifactId>
+            <classifier>natives-macos-arm64</classifier>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.lwjgl</groupId>
+            <artifactId>lwjgl-opengl</artifactId>
+            <classifier>natives-macos-arm64</classifier>
+            <scope>runtime</scope>
+        </dependency>
         <dependency>
             <groupId>org.lwjgl</groupId>
             <artifactId>lwjgl</artifactId>
@@ -135,6 +154,24 @@
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.6.1</version>
+                <executions>
+                    <execution>
+                        <id>copy-dependencies</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/dependency</outputDirectory>
+                            <includeScope>runtime</includeScope>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
                 <version>3.6.0</version>
                 <executions>
@@ -144,6 +181,7 @@
                             <goal>shade</goal>
                         </goals>
                         <configuration>
+                            <classifier>shaded</classifier>
                             <createDependencyReducedPom>false</createDependencyReducedPom>
                             <transformers>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
@@ -212,6 +250,12 @@
                                     </excludes>
                                 </filter>
                                 <filter>
+                                    <artifact>org.lwjgl:lwjgl:natives-macos-arm64</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/versions/11/module-info.class</exclude>
+                                    </excludes>
+                                </filter>
+                                <filter>
                                     <artifact>org.lwjgl:lwjgl:natives-linux</artifact>
                                     <excludes>
                                         <exclude>META-INF/versions/11/module-info.class</exclude>
@@ -230,6 +274,12 @@
                                     </excludes>
                                 </filter>
                                 <filter>
+                                    <artifact>org.lwjgl:lwjgl-glfw:natives-macos-arm64</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/versions/11/module-info.class</exclude>
+                                    </excludes>
+                                </filter>
+                                <filter>
                                     <artifact>org.lwjgl:lwjgl-glfw:natives-linux</artifact>
                                     <excludes>
                                         <exclude>META-INF/versions/11/module-info.class</exclude>
@@ -243,6 +293,12 @@
                                 </filter>
                                 <filter>
                                     <artifact>org.lwjgl:lwjgl-opengl:natives-macos</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/versions/11/module-info.class</exclude>
+                                    </excludes>
+                                </filter>
+                                <filter>
+                                    <artifact>org.lwjgl:lwjgl-opengl:natives-macos-arm64</artifact>
                                     <excludes>
                                         <exclude>META-INF/versions/11/module-info.class</exclude>
                                     </excludes>

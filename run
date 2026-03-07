@@ -2,4 +2,4 @@
 set -e
 cd "$(dirname "$0")"
 ./build
-exec java -jar target/threedee-*.jar
+exec java -XstartOnFirstThread -cp "target/threedee-1.0.0-SNAPSHOT.jar:target/dependency/*" io.schupke.threedee.Main
