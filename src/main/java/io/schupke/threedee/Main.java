@@ -6,6 +6,7 @@ import io.schupke.threedee.engine.window.Window;
 import io.schupke.threedee.engine.window.WindowOptions;
 import io.schupke.threedee.engine.graph.Render;
 import io.schupke.threedee.engine.IAppLogic;
+import io.schupke.threedee.engine.graph.Mesh;
 
 /**
  * Entry point for the threedee LWJGL application.
@@ -24,7 +25,13 @@ public final class Main implements IAppLogic {
 
     @Override
     public void init(Window window, Scene scene, Render render) {
-        // Nothing to be done yet
+        float[] positions = new float[]{
+                0.0f, 0.5f, 0.0f,
+                -0.5f, -0.5f, 0.0f,
+                0.5f, -0.5f, 0.0f
+        };
+        Mesh mesh = new Mesh(positions, 3);
+        scene.addMesh("triangle", mesh);
     }
 
     @Override
