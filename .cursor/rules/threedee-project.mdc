@@ -1,0 +1,11 @@
+---
+description: Threedee project context and domain
+alwaysApply: true
+---
+
+# Threedee Project
+
+- **Domain**: `io.schupke.threedee` — all Java code lives under this package.
+- **Stack**: Java 21, Maven, LWJGL 3 (GLFW + OpenGL). Hand-written 3D/graphics code; no game engine.
+- **Layout**: Maven standard (`src/main/java`, `src/main/resources`, `src/test/...`). Main class: `io.schupke.threedee.Main`.
+- **References**: Use current LWJGL and Maven docs; run `date` when documentation or version freshness matters.

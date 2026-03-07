@@ -1,0 +1,15 @@
+---
+description: Maven and build conventions for threedee
+globs: "pom.xml"
+alwaysApply: false
+---
+
+# Maven Conventions
+
+- **Group/artifact**: `io.schupke.threedee:threedee`; keep version in `pom.xml` (no property for project version unless multi-module).
+- **LWJGL versions**: Managed via `lwjgl-bom` in `dependencyManagement`; do not set `<version>` on LWJGL dependencies.
+- **Natives**: Add `natives-<platform>` classifiers only for platforms you need (e.g. `natives-macos`, `natives-linux`, `natives-windows`); use `runtime` scope.
+- **Java version**: Set once in `maven.compiler.source` / `maven.compiler.target` (and in `maven-compiler-plugin` if overridden).
+- **Main class**: In `maven-jar-plugin` manifest (for `java -jar`) and in `exec-maven-plugin` config (for `mvn exec:java`); keep in sync with actual main class.
+
+Run from project root: `mvn compile`, `mvn package`, `mvn exec:java` (mainClass is configured in pom).

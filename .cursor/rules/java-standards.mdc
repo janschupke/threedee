@@ -1,0 +1,26 @@
+---
+description: Java coding standards for threedee
+globs: "**/*.java"
+alwaysApply: false
+---
+
+# Java Standards
+
+- **Java 21**: Use language level 21; no unsupported APIs.
+- **Naming**: `PascalCase` for types, `camelCase` for methods/fields, `UPPER_SNAKE` for constants.
+- **Packages**: Under `io.schupke.threedee`; subpackages by feature (e.g. `render`, `window`, `input`).
+- **Immutability**: Prefer `final` fields and immutable data where possible.
+- **Nullability**: Avoid unnecessary nulls; use `Optional` for optional returns when it improves clarity.
+- **Resources**: Use try-with-resources for `AutoCloseable` (e.g. GLFW windows, buffers); ensure LWJGL objects are released in reverse order of creation.
+
+```java
+// ✅ GOOD: try-with-resources, final
+try (var window = createWindow()) {
+    final int width = window.getWidth();
+    runLoop(window);
+}
+
+// ❌ BAD: leak risk, mutable
+Window w = createWindow();
+runLoop(w);
+```
