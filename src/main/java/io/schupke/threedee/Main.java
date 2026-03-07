@@ -1,8 +1,9 @@
 package io.schupke.threedee;
 
 import io.schupke.threedee.engine.Engine;
-import io.schupke.threedee.engine.Window;
 import io.schupke.threedee.engine.scene.Scene;
+import io.schupke.threedee.engine.window.Window;
+import io.schupke.threedee.engine.window.WindowOptions;
 import io.schupke.threedee.engine.graph.Render;
 import io.schupke.threedee.engine.IAppLogic;
 
@@ -12,7 +13,7 @@ import io.schupke.threedee.engine.IAppLogic;
 public final class Main implements IAppLogic {
     public static void main(String[] args) {
         Main main = new Main();
-        Engine gameEng = new Engine("Window Title", new Window.WindowOptions(), main);
+        Engine gameEng = new Engine("Three Dee", new WindowOptions(), main);
         gameEng.start();
     }
 

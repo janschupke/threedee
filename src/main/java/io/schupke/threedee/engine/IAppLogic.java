@@ -2,6 +2,7 @@ package io.schupke.threedee.engine;
 
 import io.schupke.threedee.engine.graph.Render;
 import io.schupke.threedee.engine.scene.Scene;
+import io.schupke.threedee.engine.window.Window;
 
 public interface IAppLogic {
     void cleanup();

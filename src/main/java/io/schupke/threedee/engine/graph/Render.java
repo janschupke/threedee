@@ -1,8 +1,8 @@
 package io.schupke.threedee.engine.graph;
 
 import org.lwjgl.opengl.GL;
-import io.schupke.threedee.engine.Window;
 import io.schupke.threedee.engine.scene.Scene;
+import io.schupke.threedee.engine.window.Window;
 
 import static org.lwjgl.opengl.GL11.*;
 

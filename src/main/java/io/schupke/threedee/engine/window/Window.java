@@ -1,4 +1,4 @@
-package io.schupke.threedee.engine;
+package io.schupke.threedee.engine.window;
 
 import org.lwjgl.glfw.GLFWVidMode;
 import org.lwjgl.system.MemoryUtil;
@@ -11,9 +11,19 @@ import static org.lwjgl.opengl.GL11.*;
 import static org.lwjgl.system.MemoryUtil.NULL;
 
 import org.tinylog.Logger;
+
 import org.lwjgl.glfw.GLFWErrorCallback;
 
 public class Window {
+    private static final int[] LAST_ERROR_CODE = new int[1];
+    private static final String[] LAST_ERROR_MSG = new String[1];
+
+    private static void captureGlfwError(int code, long msgPtr) {
+        LAST_ERROR_CODE[0] = code;
+        LAST_ERROR_MSG[0] = msgPtr != 0 ? MemoryUtil.memUTF8(msgPtr) : null;
+        Logger.error("GLFW error [{}]: {}", code, LAST_ERROR_MSG[0]);
+    }
+
     private final long windowHandle;
     private int height;
     private Callable<Void> resizeFunc;
@@ -24,6 +34,7 @@ public class Window {
         if (!glfwInit()) {
             throw new IllegalStateException("Unable to initialize GLFW");
         }
+        glfwSetErrorCallback(Window::captureGlfwError);
 
         glfwDefaultWindowHints();
         glfwWindowHint(GLFW_VISIBLE, GL_FALSE);
@@ -50,13 +61,17 @@ public class Window {
 
         windowHandle = glfwCreateWindow(width, height, title, NULL, NULL);
         if (windowHandle == NULL) {
-            throw new RuntimeException("Failed to create the GLFW window");
+            String glfwErr = LAST_ERROR_MSG[0] != null
+                    ? "; GLFW " + LAST_ERROR_CODE[0] + ": " + LAST_ERROR_MSG[0]
+                    : "";
+            throw new RuntimeException("Failed to create the GLFW window: title=%s, width=%d, height=%d%s"
+                    .formatted(title, width, height, glfwErr));
         }
 
         glfwSetFramebufferSizeCallback(windowHandle, (window, w, h) -> resized(w, h));
 
         glfwSetErrorCallback((int errorCode, long msgPtr) ->
-                Logger.error("Error code [{}], msg [{}]", errorCode, MemoryUtil.memUTF8(msgPtr))
+                Logger.error("GLFW error [{}]: {}", errorCode, msgPtr != 0 ? MemoryUtil.memUTF8(msgPtr) : "null")
         );
 
         glfwSetKeyCallback(windowHandle, (window, key, scancode, action, mods) -> {
@@ -84,14 +99,6 @@ public class Window {
         if (key == GLFW_KEY_ESCAPE && action == GLFW_RELEASE) {
             glfwSetWindowShouldClose(windowHandle, true); // We will detect this in the rendering loop
         }
-    }
-
-    public static class WindowOptions {
-        public boolean compatibleProfile;
-        public int fps;
-        public int height;
-        public int ups = Engine.TARGET_UPS;
-        public int width;
     }
 
     public void cleanup() {

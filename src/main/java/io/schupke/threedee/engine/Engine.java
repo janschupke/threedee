@@ -2,6 +2,8 @@ package io.schupke.threedee.engine;
 
 import io.schupke.threedee.engine.graph.Render;
 import io.schupke.threedee.engine.scene.Scene;
+import io.schupke.threedee.engine.window.Window;
+import io.schupke.threedee.engine.window.WindowOptions;
 
 public class Engine {
     public static final int TARGET_UPS = 30;
@@ -13,7 +15,7 @@ public class Engine {
     private int targetFps;
     private int targetUps;
 
-    public Engine(String windowTitle, Window.WindowOptions opts, IAppLogic appLogic) {
+    public Engine(String windowTitle, WindowOptions opts, IAppLogic appLogic) {
         window = new Window(windowTitle, opts, () -> {
             resize();
             return null;
