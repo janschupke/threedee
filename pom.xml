@@ -44,6 +44,17 @@
             <artifactId>lwjgl-opengl</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>org.tinylog</groupId>
+            <artifactId>tinylog-api</artifactId>
+            <version>2.7.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.tinylog</groupId>
+            <artifactId>tinylog-impl</artifactId>
+            <version>2.7.0</version>
+        </dependency>
+
         <!-- Natives: include the platform you run on; add others for distribution -->
         <dependency>
             <groupId>org.lwjgl</groupId>
