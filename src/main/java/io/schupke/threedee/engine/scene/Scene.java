@@ -1,16 +1,19 @@
 package io.schupke.threedee.engine.scene;
 
 import io.schupke.threedee.engine.graph.Model;
+import io.schupke.threedee.engine.graph.TextureCache;
 
 import java.util.*;
 
 public class Scene {
     private Map<String, Model> modelMap;
     private Projection projection;
+    private TextureCache textureCache;
 
     public Scene(int width, int height) {
         modelMap = new HashMap<>();
         projection = new Projection(width, height);
+        textureCache = new TextureCache();
     }
 
     public void addEntity(Entity entity) {
@@ -38,6 +41,9 @@ public class Scene {
         return projection;
     }
 
+    public TextureCache getTextureCache() {
+        return textureCache;
+    }
     public void resize(int width, int height) {
         projection.updateProjMatrix(width, height);
     }

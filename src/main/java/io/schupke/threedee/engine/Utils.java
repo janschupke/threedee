@@ -34,4 +34,19 @@ public class Utils {
             throw new RuntimeException("Error reading resource [" + resourcePath + "]", excp);
         }
     }
+
+    /**
+     * Load a resource as raw bytes from the classpath (works when packaged in JAR).
+     * Path is relative to classpath root, e.g. "models/default/default.png".
+     */
+    public static byte[] readResourceBytes(String resourcePath) {
+        try (InputStream in = Utils.class.getClassLoader().getResourceAsStream(resourcePath)) {
+            if (in == null) {
+                throw new IOException("Resource not found: " + resourcePath);
+            }
+            return in.readAllBytes();
+        } catch (IOException excp) {
+            throw new RuntimeException("Error reading resource [" + resourcePath + "]", excp);
+        }
+    }
 }
