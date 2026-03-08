@@ -55,7 +55,12 @@ public class Engine {
             deltaUpdate += (now - initialTime) / timeU;
             deltaFps += (now - initialTime) / timeR;
 
+            // if (targetFps <= 0 || deltaFps >= 1) {
+            //     appLogic.input(window, scene, now - initialTime);
+            // }
+
             if (targetFps <= 0 || deltaFps >= 1) {
+                window.getMouseInput().input();
                 appLogic.input(window, scene, now - initialTime);
             }
 
@@ -71,6 +76,7 @@ public class Engine {
                 deltaFps--;
                 window.update();
             }
+
             initialTime = now;
         }
 

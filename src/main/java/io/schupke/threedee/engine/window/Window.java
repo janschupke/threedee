@@ -13,10 +13,11 @@ import static org.lwjgl.system.MemoryUtil.NULL;
 import org.tinylog.Logger;
 
 import org.lwjgl.glfw.GLFWErrorCallback;
-
+import io.schupke.threedee.engine.MouseInput;
 public class Window {
     private static final int[] LAST_ERROR_CODE = new int[1];
     private static final String[] LAST_ERROR_MSG = new String[1];
+    private MouseInput mouseInput;
 
     private static void captureGlfwError(int code, long msgPtr) {
         LAST_ERROR_CODE[0] = code;
@@ -66,6 +67,8 @@ public class Window {
                     : "";
             throw new RuntimeException("Failed to create the GLFW window: title=%s, width=%d, height=%d%s"
                     .formatted(title, width, height, glfwErr));
+
+
         }
 
         glfwSetFramebufferSizeCallback(windowHandle, (window, w, h) -> resized(w, h));
@@ -93,6 +96,8 @@ public class Window {
         glfwGetFramebufferSize(windowHandle, arrWidth, arrHeight);
         width = arrWidth[0];
         height = arrHeight[0];
+
+        mouseInput = new MouseInput(windowHandle);
     }
 
     public void keyCallBack(int key, int action) {
@@ -147,5 +152,9 @@ public class Window {
 
     public boolean windowShouldClose() {
         return glfwWindowShouldClose(windowHandle);
+    }
+
+    public MouseInput getMouseInput() {
+        return mouseInput;
     }
 }
