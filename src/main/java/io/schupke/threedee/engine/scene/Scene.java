@@ -1,28 +1,37 @@
 package io.schupke.threedee.engine.scene;
 
-import java.util.Map;
-import java.util.HashMap;
-import io.schupke.threedee.engine.graph.Mesh;
+import io.schupke.threedee.engine.graph.Model;
+
+import java.util.*;
 
 public class Scene {
-    private Map<String, Mesh> meshMap;
+    private Map<String, Model> modelMap;
     private Projection projection;
 
     public Scene(int width, int height) {
-        meshMap = new HashMap<>();
+        modelMap = new HashMap<>();
         projection = new Projection(width, height);
     }
 
-    public void addMesh(String meshId, Mesh mesh) {
-        meshMap.put(meshId, mesh);
+    public void addEntity(Entity entity) {
+        String modelId = entity.getModelId();
+        Model model = modelMap.get(modelId);
+        if (model == null) {
+            throw new RuntimeException("Could not find model [" + modelId + "]");
+        }
+        model.getEntitiesList().add(entity);
+    }
+
+    public void addModel(Model model) {
+        modelMap.put(model.getId(), model);
     }
 
     public void cleanup() {
-        meshMap.values().forEach(Mesh::cleanup);
+        modelMap.values().forEach(Model::cleanup);
     }
 
-    public Map<String, Mesh> getMeshMap() {
-        return meshMap;
+    public Map<String, Model> getModelMap() {
+        return modelMap;
     }
 
     public Projection getProjection() {

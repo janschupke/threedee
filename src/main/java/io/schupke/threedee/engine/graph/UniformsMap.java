@@ -8,7 +8,6 @@ import java.util.*;
 import static org.lwjgl.opengl.GL20.*;
 
 public class UniformsMap {
-
     private int programId;
     private Map<String, Integer> uniforms;
 
