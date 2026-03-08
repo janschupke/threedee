@@ -55,6 +55,12 @@
             <version>2.7.0</version>
         </dependency>
 
+        <dependency>
+            <groupId>org.joml</groupId>
+            <artifactId>joml</artifactId>
+            <version>1.10.5</version>
+        </dependency>
+
         <!-- Natives: include the platform you run on; add others for distribution -->
         <dependency>
             <groupId>org.lwjgl</groupId>
