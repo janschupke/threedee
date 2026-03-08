@@ -43,6 +43,14 @@
             <groupId>org.lwjgl</groupId>
             <artifactId>lwjgl-opengl</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.lwjgl</groupId>
+            <artifactId>lwjgl-stb</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.lwjgl</groupId>
+            <artifactId>lwjgl-assimp</artifactId>
+        </dependency>
 
         <dependency>
             <groupId>org.tinylog</groupId>
@@ -80,6 +88,18 @@
             <classifier>natives-macos</classifier>
             <scope>runtime</scope>
         </dependency>
+        <dependency>
+            <groupId>org.lwjgl</groupId>
+            <artifactId>lwjgl-stb</artifactId>
+            <classifier>natives-macos</classifier>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.lwjgl</groupId>
+            <artifactId>lwjgl-assimp</artifactId>
+            <classifier>natives-macos</classifier>
+            <scope>runtime</scope>
+        </dependency>
         <!-- macOS Apple Silicon (aarch64) -->
         <dependency>
             <groupId>org.lwjgl</groupId>
@@ -101,6 +121,18 @@
         </dependency>
         <dependency>
             <groupId>org.lwjgl</groupId>
+            <artifactId>lwjgl-stb</artifactId>
+            <classifier>natives-macos-arm64</classifier>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.lwjgl</groupId>
+            <artifactId>lwjgl-assimp</artifactId>
+            <classifier>natives-macos-arm64</classifier>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.lwjgl</groupId>
             <artifactId>lwjgl</artifactId>
             <classifier>natives-linux</classifier>
             <scope>runtime</scope>
@@ -119,6 +151,18 @@
         </dependency>
         <dependency>
             <groupId>org.lwjgl</groupId>
+            <artifactId>lwjgl-stb</artifactId>
+            <classifier>natives-linux</classifier>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.lwjgl</groupId>
+            <artifactId>lwjgl-assimp</artifactId>
+            <classifier>natives-linux</classifier>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.lwjgl</groupId>
             <artifactId>lwjgl</artifactId>
             <classifier>natives-windows</classifier>
             <scope>runtime</scope>
@@ -132,6 +176,18 @@
         <dependency>
             <groupId>org.lwjgl</groupId>
             <artifactId>lwjgl-opengl</artifactId>
+            <classifier>natives-windows</classifier>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.lwjgl</groupId>
+            <artifactId>lwjgl-stb</artifactId>
+            <classifier>natives-windows</classifier>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.lwjgl</groupId>
+            <artifactId>lwjgl-assimp</artifactId>
             <classifier>natives-windows</classifier>
             <scope>runtime</scope>
         </dependency>
@@ -247,7 +303,23 @@
                                         <exclude>META-INF/windows/**</exclude>
                                     </excludes>
                                 </filter>
-                                <!-- One module-info: keep from lwjgl only, drop from glfw/opengl (overlap between main jars) -->
+                                <filter>
+                                    <artifact>org.lwjgl:lwjgl-stb</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/linux/**</exclude>
+                                        <exclude>META-INF/macos/**</exclude>
+                                        <exclude>META-INF/windows/**</exclude>
+                                    </excludes>
+                                </filter>
+                                <filter>
+                                    <artifact>org.lwjgl:lwjgl-assimp</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/linux/**</exclude>
+                                        <exclude>META-INF/macos/**</exclude>
+                                        <exclude>META-INF/windows/**</exclude>
+                                    </excludes>
+                                </filter>
+                                <!-- One module-info: keep from lwjgl only, drop from glfw/opengl/stb/assimp (overlap between main jars) -->
                                 <filter>
                                     <artifact>org.lwjgl:lwjgl-glfw</artifact>
                                     <excludes>
@@ -256,6 +328,18 @@
                                 </filter>
                                 <filter>
                                     <artifact>org.lwjgl:lwjgl-opengl</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/versions/11/module-info.class</exclude>
+                                    </excludes>
+                                </filter>
+                                <filter>
+                                    <artifact>org.lwjgl:lwjgl-stb</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/versions/11/module-info.class</exclude>
+                                    </excludes>
+                                </filter>
+                                <filter>
+                                    <artifact>org.lwjgl:lwjgl-assimp</artifact>
                                     <excludes>
                                         <exclude>META-INF/versions/11/module-info.class</exclude>
                                     </excludes>
@@ -331,6 +415,62 @@
                                     <artifact>org.lwjgl:lwjgl-opengl:natives-windows</artifact>
                                     <excludes>
                                         <exclude>META-INF/versions/11/module-info.class</exclude>
+                                    </excludes>
+                                </filter>
+                                <filter>
+                                    <artifact>org.lwjgl:lwjgl-stb:natives-macos</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/versions/11/module-info.class</exclude>
+                                    </excludes>
+                                </filter>
+                                <filter>
+                                    <artifact>org.lwjgl:lwjgl-stb:natives-macos-arm64</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/versions/11/module-info.class</exclude>
+                                    </excludes>
+                                </filter>
+                                <filter>
+                                    <artifact>org.lwjgl:lwjgl-stb:natives-linux</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/versions/11/module-info.class</exclude>
+                                    </excludes>
+                                </filter>
+                                <filter>
+                                    <artifact>org.lwjgl:lwjgl-stb:natives-windows</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/versions/11/module-info.class</exclude>
+                                    </excludes>
+                                </filter>
+                                <filter>
+                                    <artifact>org.lwjgl:lwjgl-assimp:natives-macos</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/versions/11/module-info.class</exclude>
+                                    </excludes>
+                                </filter>
+                                <filter>
+                                    <artifact>org.lwjgl:lwjgl-assimp:natives-macos-arm64</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/versions/11/module-info.class</exclude>
+                                    </excludes>
+                                </filter>
+                                <filter>
+                                    <artifact>org.lwjgl:lwjgl-assimp:natives-linux</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/versions/11/module-info.class</exclude>
+                                    </excludes>
+                                </filter>
+                                <filter>
+                                    <artifact>org.lwjgl:lwjgl-assimp:natives-windows</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/versions/11/module-info.class</exclude>
+                                    </excludes>
+                                </filter>
+                                <!-- joml: avoid MANIFEST.MF overlap and module-info (shading breaks encapsulation) -->
+                                <filter>
+                                    <artifact>org.joml:joml</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/MANIFEST.MF</exclude>
+                                        <exclude>module-info.class</exclude>
                                     </excludes>
                                 </filter>
                                 <!-- tinylog: avoid overlap with main JAR and between api/impl -->
